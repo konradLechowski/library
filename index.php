@@ -1,13 +1,28 @@
 <?php
 
-$name = "Programista PHP";
+declare(strict_types=1);
 
-echo "<h1>Witaj, $name!</h1>";
+require_once __DIR__ . '/includes/auth.php';
 
-$numbers = [10, 20, 30, 40, 50];
+requireLogin();
 
-echo "<h2>Lista liczb:</h2>";
+$user = currentUser();
+?>
 
-foreach ($numbers as $number) {
-    echo "<p>Liczba: $number</p>";
-}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteka</title>
+</head>
+<body>
+    <h1>
+        Witaj,
+        <?= htmlspecialchars($user['first_name'], ENT_QUOTES, 'UTF-8') ?>
+    </h1>
+
+    <p>Twoja rola: <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?></p>
+
+    <a href="/library/logout.php">Wyloguj się</a>
+</body>
+</html>
