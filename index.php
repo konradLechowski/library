@@ -23,6 +23,7 @@ $user = currentUser();
 
     <p>Twoja rola: <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?></p>
 
+    <a href="/library/books.php">Przeglądaj katalog książek</a>
     <a href="/library/logout.php">Wyloguj się</a>
 </body>
 </html>
