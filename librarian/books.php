@@ -365,6 +365,9 @@ $books = $booksStatement->fetchAll();
         <nav>
             <a href="/library/librarian/dashboard.php">Panel bibliotekarza</a>
             <a href="/library/books.php">Katalog użytkownika</a>
+            <a href="/library/librarian/copies.php">
+                Przejdź do zarządzania egzemplarzami
+            </a>
             <a href="/library/logout.php">Wyloguj się</a>
         </nav>
     </header>
@@ -496,56 +499,6 @@ $books = $booksStatement->fetchAll();
             <br><br>
 
             <button type="submit">Dodaj książkę</button>
-        </form>
-
-        <hr>
-
-        <h2>Dodaj egzemplarz</h2>
-
-        <form method="post">
-            <input type="hidden" name="action" value="add_copy">
-
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="<?= htmlspecialchars(
-                    $_SESSION['librarian_books_csrf'],
-                    ENT_QUOTES,
-                    'UTF-8'
-                ) ?>"
-            >
-
-            <label for="book_id">Książka *</label>
-
-            <select id="book_id" name="book_id" required>
-                <option value="">Wybierz książkę</option>
-
-                <?php foreach ($books as $book): ?>
-                    <option value="<?= (int) $book['id'] ?>">
-                        <?= htmlspecialchars(
-                            $book['title'],
-                            ENT_QUOTES,
-                            'UTF-8'
-                        ) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-
-            <br><br>
-
-            <label for="inventory_number">Numer inwentarzowy *</label>
-
-            <input
-                id="inventory_number"
-                type="text"
-                name="inventory_number"
-                placeholder="np. W-003"
-                required
-            >
-
-            <br><br>
-
-            <button type="submit">Dodaj egzemplarz</button>
         </form>
 
         <hr>
