@@ -113,7 +113,7 @@ $books = $stmt->fetchAll();
         </p>
 
         <nav>
-            <a href="/library/index.php">Strona główna</a>
+            <a href="/library/user/UserDashboard.php">Strona główna</a>
 
             <?php if (isLibrarian()): ?>
                 <a href="/library/librarian/dashboard.php">Panel bibliotekarza</a>

@@ -202,9 +202,7 @@ $loanHistory = $loanHistoryStatement->fetchAll();
         </p>
 
         <nav>
-            <a href="/library/index.php">Strona główna</a>
             <a href="/library/books.php">Katalog książek</a>
-            <a href="/library/user/dashboard.php">Moje konto</a>
             <a href="/library/logout.php">Wyloguj się</a>
         </nav>
     </header>

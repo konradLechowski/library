@@ -6,7 +6,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
 if (isLoggedIn()) {
-    header('Location: /library/index.php');
+    header('Location: /library/user/UserDashboard.php');
     exit;
 }
 
