@@ -224,7 +224,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     /*
      * Dodawanie fizycznego egzemplarza do istniejącej książki.
      */
-    if ($action === 'add_copy' && $errors === []) {
+    /*if ($action === 'add_copy' && $errors === []) {
         $bookId = filter_input(INPUT_POST, 'book_id', FILTER_VALIDATE_INT);
         $inventoryNumber = trim($_POST['inventory_number'] ?? '');
 
@@ -293,7 +293,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             exit;
         }
-    }
+    }*/
 }
 
 if (isset($_GET['message'])) {

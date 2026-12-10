@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user['role'] === 'librarian') {
             header('Location: /library/librarian/dashboard.php');
         } else {
-            header('Location: /library/index.php');
+            header('Location: /library/user/UserDashboard.php');
         }
 
         exit;

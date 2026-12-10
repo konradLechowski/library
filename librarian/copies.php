@@ -295,7 +295,6 @@ $copies = $copiesStatement->fetchAll();
         <nav>
             <a href="/library/librarian/dashboard.php">Panel bibliotekarza</a>
             <a href="/library/librarian/books.php">Książki</a>
-            <a href="/library/librarian/copies.php">Egzemplarze</a>
             <a href="/library/logout.php">Wyloguj się</a>
         </nav>
     </header>
