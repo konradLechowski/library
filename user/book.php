@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 requireLogin();
 
@@ -73,7 +73,7 @@ $copies = $copiesStatement->fetch();
 </head>
 <body>
     <header>
-        <a href="/library/books.php">← Wróć do katalogu</a>
+        <a href="/library/user/books.php">← Wróć do katalogu</a>
         <a href="/library/logout.php">Wyloguj się</a>
     </header>
 
@@ -125,11 +125,14 @@ $copies = $copiesStatement->fetch();
             z <?= (int) $copies['all_copies'] ?>.
         </p>
 
-        <?php if ((int) $copies['available_copies'] > 0): ?>
-            <a href="/library/reservation.php?book_id=<?= (int) $book['id'] ?>">
+        <?php if (
+            currentUser()['role'] === 'user'
+            && (int) $copies['available_copies'] > 0
+        ): ?>
+            <a href="/library/user/reservation.php?book_id=<?= (int) $book['id'] ?>">
                 Zarezerwuj książkę
             </a>
-        <?php else: ?>
+        <?php elseif ((int) $copies['available_copies'] === 0): ?>
             <p>Obecnie nie ma dostępnych egzemplarzy.</p>
         <?php endif; ?>
     </main>

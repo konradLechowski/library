@@ -364,7 +364,6 @@ $books = $booksStatement->fetchAll();
 
         <nav>
             <a href="/library/librarian/dashboard.php">Panel bibliotekarza</a>
-            <a href="/library/books.php">Katalog użytkownika</a>
             <a href="/library/librarian/copies.php">
                 Przejdź do zarządzania egzemplarzami
             </a>

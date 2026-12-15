@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 requireLogin();
 
@@ -113,7 +113,11 @@ $books = $stmt->fetchAll();
         </p>
 
         <nav>
-            <a href="/library/user/UserDashboard.php">Strona główna</a>
+            <?php if (
+    currentUser()['role'] === 'user'
+            ): ?>
+                <a href="/library/user/UserDashboard.php">Strona główna</a>
+            <?php endif; ?>
 
             <?php if (isLibrarian()): ?>
                 <a href="/library/librarian/dashboard.php">Panel bibliotekarza</a>
@@ -203,7 +207,7 @@ $books = $stmt->fetchAll();
                             </td>
 
                             <td>
-                                <a href="/library/book.php?id=<?= (int) $book['id'] ?>">
+                                <a href="/library/user/book.php?id=<?= (int) $book['id'] ?>">
                                     Szczegóły
                                 </a>
                             </td>

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/config/database.php';
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 requireLogin();
 
@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         unset($_SESSION['reservation_csrf_token']);
 
         header(
-            'Location: /library/reservation.php?book_id='
+            'Location: /library/user/reservation.php?book_id='
             . $bookId
             . '&success=1'
         );
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <header>
-        <a href="/library/book.php?id=<?= (int) $book['id'] ?>">
+        <a href="/library/user/book.php?id=<?= (int) $book['id'] ?>">
             ← Wróć do szczegółów książki
         </a>
 
