@@ -14,6 +14,7 @@ $errors = [];
 $firstName = '';
 $lastName = '';
 $email = '';
+$registerAsLibrarian = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $firstName = trim($_POST['first_name'] ?? '');
@@ -21,6 +22,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $passwordConfirmation = $_POST['password_confirmation'] ?? '';
+    $registerAsLibrarian = isset($_POST['register_as_librarian'])
+    && $_POST['register_as_librarian'] === '1';
 
     if ($firstName === '') {
         $errors[] = 'Imię jest wymagane.';
@@ -67,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'last_name' => $lastName,
             'email' => $email,
             'password_hash' => $passwordHash,
-            'role' => 'user',
+            'role' => $registerAsLibrarian ? 'librarian' : 'user',
         ]);
 
         header('Location: /library/login.php?registered=1');
@@ -143,6 +146,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </label>
 
         <br><br>
+
+        <label>
+            <input
+                type="checkbox"
+                name="register_as_librarian"
+                value="1"
+                <?= $registerAsLibrarian ? 'checked' : '' ?>
+            >
+        Zarejestruj konto jako bibliotekarz
+    </label>
+
+<br><br>
 
         <button type="submit">Zarejestruj się</button>
     </form>
